@@ -44,7 +44,15 @@ table{width:calc(100% - 40px);margin:0 20px 60px;border-collapse:collapse}th,td{
 .sp{cursor:pointer}[hidden]{display:none!important}
 footer>div{grid-column:auto!important}footer>*{min-width:0}footer input{width:0;background:none}footer input::placeholder{color:#F1E6CC}footer .logo{display:block}footer{background:#0B0807;border-top:1px solid var(--l)}
 </style></head>'''
-demo="<script>document.querySelectorAll('.demo').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('button').textContent='Demonstração: envio não conectado'})</script>"
+demo=r"""<script>(function(){var KEY="92023208-b4b0-4dab-ba6f-c4bb999794d6";
+document.querySelectorAll("form.demo,form#news").forEach(function(f){
+var b=f.querySelector("button"),old=b.textContent,nl=f.classList.contains("nl")||f.id==="news";
+f.addEventListener("submit",function(e){e.preventDefault();
+var p={access_key:KEY,from_name:"Site Ser Política",subject:nl?"Nova inscrição na newsletter · Ser Política":"Nova mensagem pelo site · Ser Política"};
+f.querySelectorAll("input,textarea").forEach(function(x){if(x.type==="email")p.email=x.value;else if(x.tagName==="TEXTAREA")p.message=x.value;else p.name=x.value});
+if(nl)p.message="Pedido de inscrição na newsletter.";
+b.disabled=true;b.textContent="Enviando…";
+fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(p)}).then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;f.reset();b.textContent=nl?"Inscrição enviada. Obrigada!":"Mensagem enviada. Obrigada!"}).catch(function(){b.textContent="Não enviou. Tente de novo."}).then(function(){setTimeout(function(){b.disabled=false;b.textContent=old},4500)})})})})();</script>"""
 def navfix(h):
     h=re.sub(r'<header>.*?</header>',lambda m:header,h,1,re.S)
     h=re.sub(r'(<footer.*?)<nav>.*?</nav>',r'\1<nav><a href="revista.html">Revista</a><br><a href="edicoes.html">Edições</a><br><a href="arquivo.html">Arquivo</a><br><a href="sobre.html">Sobre</a></nav>',h,1,re.S)
@@ -79,7 +87,7 @@ ed=ed.replace('</body>',"<script>document.querySelectorAll('.panel').forEach(p=>
 open('../public/edicoes.html','w').write(ed)
 shell=open('../public/edicoes.html').read(); shell=shell[:shell.index('<main>')],shell[shell.index('</main>')+7:]
 tail=re.sub(r'<script>.*?</script>','',shell[1],flags=re.S)
-base="<script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];$('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('header').classList.toggle('open'));$('#news').onsubmit=e=>{e.preventDefault();$('#msg').textContent='Demonstração: o envio ainda não está conectado.'};"
+base="<script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];$('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('header').classList.toggle('open'));"
 def page(f,title,body,js=''):
     h=re.sub(r'<title>.*?</title>',f'<title>{title} · Ser Política</title>',shell[0])+'<main>'+body+'</main>'+tail.replace('</body>',base+js+'</script>'+demo+'</body>')
     open(f'../public/{f}.html','w').write(h)
