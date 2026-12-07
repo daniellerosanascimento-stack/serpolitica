@@ -1,0 +1,109 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: ensaios
+    label: Ensaios
+    type: collection
+    path: content/ensaios
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [titulo, periodo, data, rascunho]
+      primary: titulo
+      sort: [data, titulo]
+      search: [titulo, linha_fina]
+      default:
+        sort: data
+        order: desc
+    fields:
+      - name: titulo
+        label: Título do ensaio
+        type: string
+        required: true
+      - name: periodo
+        label: Período (edição)
+        type: select
+        required: true
+        options:
+          values: [Clássica, Medieval, Moderna, Contemporânea]
+      - name: data
+        label: Data de publicação
+        description: Preencha sempre. Os ensaios mais novos aparecem primeiro na página inicial.
+        type: date
+        required: true
+      - name: linha_fina
+        label: Linha fina (frase de apoio logo abaixo do título)
+        type: string
+      - name: frase
+        label: Frase de destaque (aparece em citação no meio do texto)
+        type: string
+      - name: autor
+        label: Autoria
+        type: string
+        default: Redação Ser Política
+      - name: minutos
+        label: Tempo de leitura (minutos)
+        description: Se deixar vazio, o site calcula sozinho.
+        type: number
+      - name: foto
+        label: Foto do acervo
+        description: Usada quando não houver foto própria.
+        type: select
+        default: '0'
+        options:
+          values:
+          - value: '0'
+            label: "1. Bordeaux, Cours Victor-Hugo (Tangopaso)"
+          - value: '1'
+            label: "2. Bordeaux, Rue des Ayres (Tangopaso)"
+          - value: '2'
+            label: "3. Bordeaux, Rue Paul-Bert (Tangopaso)"
+          - value: '3'
+            label: "4. Bordeaux, Rue Paul-Bert (Tangopaso)"
+          - value: '4'
+            label: "5. Bordeaux, Rue Sainte-Catherine (Tangopaso)"
+          - value: '5'
+            label: "6. Toulouse, junho de 1968 (André Cros)"
+          - value: '6'
+            label: "7. Inscrição numa sala da Universidade de Lyon (George Garrigues)"
+          - value: '7'
+            label: "8. Faculdade de Direito de Lyon, junho de 1968 (George Garrigues)"
+      - name: foto_propria
+        label: Foto própria (opcional)
+        description: Envie uma imagem sua. Só use imagens que você tem direito de publicar.
+        type: image
+      - name: rascunho
+        label: Rascunho (não publicar ainda)
+        type: boolean
+        default: false
+      - name: body
+        label: Texto do ensaio
+        description: "Separe os parágrafos com uma linha em branco. Os dois primeiros ficam ao lado da linha fina; os seguintes aparecem depois da segunda foto."
+        type: rich-text
+
+  - name: edicoes
+    label: Edições (textos de abertura)
+    description: Edite só o texto. Não crie nem apague edições.
+    type: collection
+    path: content/edicoes
+    format: yaml-frontmatter
+    view:
+      fields: [titulo, subtitulo]
+      primary: titulo
+    fields:
+      - name: titulo
+        label: Período
+        type: string
+        readonly: true
+      - name: ordem
+        type: number
+        readonly: true
+        hidden: true
+      - name: subtitulo
+        label: Subtítulo da edição
+        type: string
+      - name: body
+        label: Texto de abertura da edição
+        type: text
