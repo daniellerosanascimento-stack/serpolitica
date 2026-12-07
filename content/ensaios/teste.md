@@ -1,5 +1,5 @@
 ---
-titulo: TESTE
+titulo: Teste de teste para Teste
 periodo: Clássica
 data: 2026-12-07
 linha_fina: "TESTE TESTE TESTE TESTE "
