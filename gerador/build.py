@@ -73,7 +73,7 @@ if(!calm){addEventListener('scroll',()=>$$('[data-move]').forEach(e=>e.style.tra
 const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});$$('.feature .ph,.gal .ph').forEach(e=>{e.classList.add('rv');io.observe(e)})}
 const norm=t=>t.toLowerCase();function find(){const q=norm($('#q').value),t=$('#tema').value,m=+$('#tempo').value;let n=0;$$('.item').forEach(i=>{const s=i.querySelector('small').textContent,ok=norm(i.querySelector('h3').textContent).includes(q)&&(!t||s.startsWith(t))&&(!m||parseInt(s.split('·')[1])<=m);i.style.display=ok?'':'none';n+=ok});$('#n').textContent=n+(n===1?' ensaio':' ensaios')}
 $$('.search input,.search select').forEach(e=>e.oninput=find);
-$('#news').onsubmit=e=>{e.preventDefault();$('#msg').textContent='Demonstração: o envio ainda não está conectado.'};
+
 """
 opt="".join(f"<option>{t}</option>" for t in temas)
 html=f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sarah Rosa · Filosofia política</title>
