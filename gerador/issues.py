@@ -30,7 +30,7 @@ js2="""<script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('header').classList.toggle('open'));
 $$('.book').forEach(b=>b.onclick=()=>{$$('.book').forEach(n=>{n.classList.toggle('on',n===b);n.setAttribute('aria-pressed',n===b)});$$('.panel').forEach(p=>p.hidden=p.id!=='p'+b.dataset.i);b.scrollIntoView({block:'nearest',inline:'center'})});
-$('#news').onsubmit=e=>{e.preventDefault();$('#msg').textContent='Demonstração: o envio ainda não está conectado.'};
+
 </script>"""
 credits_=" ".join([])
 html=head.replace('</head>',extra+'</head>')+f'<main><h1 style="position:absolute;left:-999em">Edições</h1><div class="shelf">{books}</div>{panels}</main>'+foot+js2+'</body></html>'
